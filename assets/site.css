@@ -2,21 +2,20 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/Inter-SemiBold.woff2) format("woff2")}
 :root{
   color-scheme:light dark;
-  --bg:#F6F5F1; --surface:#FFFFFF; --raise:#FBFAF7;
-  --ink:#0E1726; --ink-2:#3A4556; --muted:#667085; --faint:#98A0AE;
-  --line:#E4E2DB; --line-2:#EEECE6; --grid:#ECEAE4;
-  --accent:#007D6F; --on-accent:#FFFFFF;
-  --ref:#8B93A1;
+  --bg:#FFFFFF; --surface:#FFFFFF; --raise:#F4F5F7;
+  --ink:#222222; --ink-2:#444444; --muted:#666666; --faint:#8C8C8C;
+  --line:#DEDEDE; --line-2:#EAEAEA; --grid:#E6E6E6;
+  --accent:#332288; --on-accent:#FFFFFF;
+  --ref:#CC6677;
   --series:var(--accent);
-  --shadow:0 1px 2px rgba(14,23,38,.04), 0 8px 28px rgba(14,23,38,.06);
+  --shadow:0 1px 2px rgba(34,34,34,.04), 0 8px 28px rgba(34,34,34,.06);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0B111A; --surface:#111925; --raise:#0F1621;
-    --ink:#E7EBF1; --ink-2:#C3CAD5; --muted:#8E98A8; --faint:#647083;
-    --line:#223044; --line-2:#1B2738; --grid:#1D293A;
-    --accent:#1FA090; --on-accent:#04201C;
-    --ref:#7C8594;
+    --bg:#141414; --surface:#1C1C1C; --raise:#181818;
+    --ink:#EDEDED; --ink-2:#CCCCCC; --muted:#A0A0A0; --faint:#6E6E6E;
+    --line:#333333; --line-2:#2A2A2A; --grid:#2A2A2A;
+    --accent:#9990C4; --on-accent:#141414;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
   }
 }
@@ -88,9 +87,9 @@ h1{font-size:40px;line-height:1.1;letter-spacing:-.028em;font-weight:600;margin:
 .end-table .held{color:var(--muted)}
 .end-table .k{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:10px;vertical-align:-1px;background:var(--series);opacity:.2}
 .end-table tr:nth-child(1) .call .k{opacity:1}
-.end-table tr:nth-child(2) .call .k{opacity:.68}
-.end-table tr:nth-child(3) .call .k{opacity:.46}
-.end-table tr:nth-child(4) .call .k{opacity:.31}
+.end-table tr:nth-child(2) .call .k{opacity:.55}
+.end-table tr:nth-child(3) .call .k{opacity:.4}
+.end-table tr:nth-child(4) .call .k{opacity:.29}
 .end-table .par .k{opacity:.16}
 .end-table .loss .k{opacity:.85;background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 4px)}
 .end-foot{display:grid;gap:6px;margin-top:16px;font-size:12.5px;color:var(--muted)}
