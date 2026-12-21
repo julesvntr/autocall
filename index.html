@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autocall Structuring</title>
+<title>Euro Stoxx 50 autocallable note: pricing, risk and checks | Autocall Structuring</title>
 <meta name="description" content="A hypothetical Euro Stoxx 50 autocallable note priced under local volatility on Eurex option settlements, cross-checked by a PDE, then stressed and hedged. Every computed figure is read from the project's results files.">
 <link rel="canonical" href="https://julesvntr.github.io/autocall/">
 <meta property="og:type" content="website">
@@ -11,7 +11,10 @@
 <meta property="og:description" content="A hypothetical Euro Stoxx 50 autocallable note priced under local volatility on Eurex option settlements, cross-checked by a PDE, then stressed and hedged. Model output, not an offer.">
 <meta property="og:url" content="https://julesvntr.github.io/autocall/">
 <meta property="og:image" content="https://julesvntr.github.io/autocall/og.png">
+<meta property="og:image:alt" content="Indicative terms and solved coupon of the Euro Stoxx 50 autocallable note">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body id="top">
@@ -35,8 +38,8 @@
   <section class="hero" aria-labelledby="hero-h">
     <div>
       <p class="asof asof-m">Data as of 23 October 2026</p>
-      <p class="eyebrow">Structured products research · Jules Ventre</p>
       <h1 id="hero-h">A Euro Stoxx 50 autocall, priced on Eurex option settlements.</h1>
+      <p class="byline">By Jules Ventre, structured products research.</p>
       <p class="lede">Local-volatility Monte Carlo calibrated to the end-of-day settlement prices of Eurex OESX index options, treated as mid prices; cross-checked by a Crank-Nicolson PDE, then stressed and hedged. Every computed figure on this page is read from the project's results files.</p>
 
       <div class="hero-fig">
@@ -65,7 +68,7 @@
       <div class="ts-top"><b>Indicative terms</b><span>Model output, not an offer</span></div>
       <div class="ts-title">
         <div class="t1">Autocallable note on SX5E, memory coupon</div>
-        <div class="t2">Initial level: SX5E close on 23 October 2026 · EUR</div>
+        <div class="t2">Initial level: SX5E close on 23 October 2026, in EUR</div>
       </div>
       <dl>
         <div class="row"><dt>Maturity</dt><dd>5 years, annual observations</dd></div>
@@ -76,7 +79,7 @@
         <div class="row"><dt>Credit</dt><dd>Hypothetical issuer: no issuer credit spread in the model value</dd></div>
       </dl>
       <div class="ladder">
-        <div class="lt">Index level, % of initial · the 60% barrier applies at maturity only</div>
+        <div class="lt">Index level in % of initial; the 60% barrier applies at maturity only</div>
 <svg xmlns="http://www.w3.org/2000/svg" class="chart" viewBox="0 0 330 46" role="img"><title>Payoff ladder, index level in percent of the initial level</title>
 <defs><pattern id="hatch-ladder" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.5" height="5" fill="var(--ink)"/></pattern></defs>
 <rect x="1" y="2" width="163" height="10" rx="2" fill="url(#hatch-ladder)" opacity="0.55"/>
@@ -107,7 +110,7 @@
         </div>
         <div class="stat">
           <div class="k">Capital loss at maturity</div>
-          <div class="val">9.6%</div><div class="sub">of paths · SE 0.01%</div>
+          <div class="val">9.6%</div><div class="sub">of paths, SE 0.01%</div>
         </div>
         <div class="stat">
           <div class="k">Loss given a loss</div>
@@ -174,7 +177,6 @@
   <div class="stack">
 
     <section id="pricing" class="panel" aria-labelledby="pricing-h">
-      <p class="sec-k">Pricing</p>
       <h2 id="pricing-h">Local vol pays 130 bp more than flat Black-Scholes at the 5-year ATM-forward vol<span class="se">SE 0.8 bp</span>.</h2>
       <p class="take">Flat Black-Scholes at the 5-year ATM-forward vol of 17.75% pays 5.42% <span class="se">SE 0.4 bp</span>. Local volatility prices the down-and-in put, knocked in below 60% of initial at maturity, on the low-strike wing of the smile. Per unit of the flat-vol coupon annuity, the put moves the coupon by +114 bp <span class="se">SE 0.6</span> and the redemption timing by -68 bp <span class="se">SE 0.1</span>; the change of that annuity moves it by +84 bp <span class="se">SE 0.3</span>, and local vol pays 6.715% <span class="se">SE 0.72 bp</span>: a flat model needs 20.53% <span class="se">SE 0.02%</span> vol to agree, 2.78 points above the ATM-forward level <span class="se">SE 0.02</span>.</p>
       <div class="sub-grid">
@@ -275,7 +277,6 @@
 
     <div class="duo">
       <section id="risk" class="panel" aria-labelledby="risk-h">
-        <p class="sec-k">Risk</p>
         <h2 id="risk-h">The issuer is long the put, and gains in a 2008-like crash.</h2>
         <p class="take">The issuer is long vega, +64,466 EUR per vol point <span class="se">SE 433</span> on a parallel shift of the quotes; by expiry bucket of the quotes, 0.0 to 1.5 years: +18,859 <span class="se">SE 677</span>; 1.5 to 3.0 years: +17,293 <span class="se">SE 968</span>; 3.0 to 6.0 years: +30,390 <span class="se">SE 794</span>; 6.0 to 10.0 years: -2,790 <span class="se">SE 176</span> (beyond the note's last observation: refit leakage, not an exposure). Issuer P&amp;L in EUR per EUR 10,000,000 of notes sold, on 400,000 paths at 252 steps per year.</p>
         <div class="ch-h">Vega by expiry bucket of the quotes</div>
@@ -310,7 +311,6 @@
         <p class="fine">Issuer P&amp;L in EUR per EUR 10,000,000 of notes sold. Instantaneous repricing at inception: no rehedging path, funding or bid-offer.</p>
       </section>
       <section id="method" class="panel" aria-labelledby="method-h">
-        <p class="sec-k">Method and checks</p>
         <h2 id="method-h">On the headline seed, Monte Carlo and PDE agree within two standard errors at 252 steps per year: -0.12 bp<span class="se">SE 0.72</span>.</h2>
         <p class="take">A Crank-Nicolson PDE on the same local vol prices the coupon at 6.716%, with no sampling error; the headline Monte Carlo is set against it on its own seed. Pooled over the headline seed and 12 independent seeds of 1,600,000 paths, all at 252 steps per year, the coupon is 6.724% <span class="se">SE 0.30 bp</span>, against 6.716% for the PDE; a fit linear in the time step leaves a bias of +0.40 bp <span class="se">SE 0.07</span> at 252 steps per year, on 1,600,000 paths per grid; that standard error assumes an error linear in the time step, and the 52-step minus 252-step gap measured directly lies above the line's prediction, at a z-score of +2.4.</p>
         <div class="ch-h">Monte Carlo minus PDE coupon, by Euler steps per year</div>
@@ -372,7 +372,6 @@ vanilla and digital repricing extrapolated to a zero time step, from 1,600,000 p
     </div>
 
     <section id="repricing" class="panel" aria-labelledby="repricing-h">
-      <p class="sec-k">Repricing</p>
       <h2 id="repricing-h">The coupon, re-solved on each settlement date.</h2>
       <p class="take">Solved on each settlement date since 28 September 2026, on 400,000 paths at 252 steps per year: between 6.44% <span class="se">SE 2.2 bp</span> on 16 October 2026 and 6.73% <span class="se">SE 2.3 bp</span> on 23 October 2026; largest daily move -18.6 bp <span class="se">SE 0.4</span>.</p>
       <div class="sub-grid">
@@ -431,7 +430,6 @@ vanilla and digital repricing extrapolated to a zero time step, from 1,600,000 p
     </section>
 
     <section id="teachers" class="panel" aria-labelledby="teachers-h">
-      <p class="sec-k">Beyond Black-Scholes</p>
       <h2 id="teachers-h">Richer models teach networks of their own; their coupon gaps to Black-Scholes are shown under two matching rules.</h2>
       <p class="take">The network of the neural surrogate card below learns a worst-of autocall on three assets under Black-Scholes, which has a flat smile and Gaussian tails. Other Monte Carlo models take its place as teacher, each with its own network of the same architecture and sizes. Their parameters are anchored on the Eurex index-option settlements of 23 October 2026: over 1,246 of those quotes, the implied volatility of flat Black-Scholes misses by 7.45 vol points (RMSE), that of Merton by 1.23, Heston by 0.74 and Bates by 0.38; the CEV model is anchored on the calibrated surface instead, not fitted to these quotes.
       A fifth teacher, with a calm and a crisis regime estimated on past stock prices, is part of the project and is kept off this page.</p>
@@ -489,7 +487,7 @@ vanilla and digital repricing extrapolated to a zero time step, from 1,600,000 p
       <p>Data sources: Eurex, STOXX and the ECB (Source: ECB statistics, processed by the author). Derived figures only; no index or settlement series is reproduced.</p>
     </div>
     <div class="flinks">
-      <a href="https://www.linkedin.com/in/julesventre/"><span>Jules Ventre on LinkedIn</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      <a href="https://www.linkedin.com/in/julesventre/">Jules Ventre on LinkedIn</a>
     </div>
   </div>
 </footer>
